@@ -4,6 +4,12 @@
 
 Independent engineering projects focused on diagnosing faults, validating changes, and making technical decisions understandable to users and support teams.
 
+## Mercury-10 Bitcoin miner
+
+I built an offline Bitcoin mining benchmark to track CPU and GPU performance separately. In two recorded runs, the CPU gained 5.513 MH/s while the GPU lost 18.723 MH/s. Combined throughput fell from **50.021 to 36.811 MH/s**. The split showed which processor accounted for the decline.
+
+[Read the benchmark case study](mercury-10-bitcoin-miner.md) · [Check the arithmetic in Python](mercury10.py) · [Review the tests](test_mercury10.py)
+
 ## Mercalla Enterprise Systems Engineering Laboratory
 
 **12 of 12 simulation challenges passed. All 36 acceptance criteria were met.** The automated suite also passed 91 regression checks across 54 presets. The [challenge casebook](mercalla-challenges.md) documents the starting conditions, intervention and measured result for each exercise.
@@ -30,8 +36,8 @@ Run `node verify-mercalla.cjs` from this directory with Node.js 24. The [standal
 | [BrittNet and Windows diagnostics](infrastructure.md) | Connectivity, local service troubleshooting | Documented dashboard recovery and port-conflict resolution |
 | [Miami After Dark](#miami-after-dark) | WebGL game development and testing | Completed seven race events and checked restart, timeout and elimination behavior |
 | [Mercury A14](mercury-a14.md) | AI accelerator design | Design target of 35,000 tokens/s at 550 W and 20% utilization, pending hardware validation |
-| [Mercury-10 Bitcoin miner](#mercury-10-bitcoin-miner) | CPU and GPU performance testing | 50.021 MH/s combined in an offline benchmark |
-| [Mercury-10](mercury-10.md) | Digital logic and hardware verification | 256 reference comparisons and five reset scenarios in simulation |
+| [Mercury-10 Bitcoin miner](mercury-10-bitcoin-miner.md) | CPU and GPU performance testing | 50.021 MH/s combined in an offline benchmark |
+| [Mercury-10 FPGA simulation](mercury-10.md) | Digital logic and hardware verification | 256 reference comparisons and five reset scenarios in simulation |
 | [Robotics and quantum studies](emerging-tech.md) | Sensor diagnostics and computational models | Simulated sensor-timing case and two-qubit software study |
 
 ## Miami After Dark
@@ -46,21 +52,6 @@ I built an offline WebGL racing game with mission checkpoints. To test how the g
 
 **Result** — My local game logic test completed all seven race events and covered all three scenarios. The test focused on race progression and state changes. Graphics performance was outside its scope.
 
-## Mercury-10 Bitcoin miner
-
-[Read the benchmark analysis and FPGA verification notes](mercury-10.md)
-
-I tracked CPU and GPU throughput separately to see which processor contributed most to the combined hash rate. The table compares two recorded offline runs in millions of hashes per second (MH/s).
-
-| Benchmark run | CPU (MH/s) | GPU (MH/s) | Combined (MH/s) |
-|---|---:|---:|---:|
-| 26 | 0.408 | 49.613 | **50.021** |
-| 29 | 5.921 | 30.890 | **36.811** |
-
-**Engineering finding** — The GPU accounted for 99.2% of the throughput in run 26. Run 29 recorded a higher CPU rate, yet the combined rate fell by 13.210 MH/s. Reporting both components made it clear why CPU speed alone was a poor measure of overall performance.
-
-**Validation** — All three timed trials in run 29 passed the benchmark checks. These results measure local processing performance. Live pool acceptance and BTC payouts remain unverified.
-
 ## Reproduce the technical examples
 
 This repository includes small, newly prepared educational examples inspired by the documented engineering cases. They are **not the original product source code**, production deployments, or evidence of earlier tests. They demonstrate response validation, stale telemetry detection, revision protection and sensor timing.
@@ -68,6 +59,7 @@ This repository includes small, newly prepared educational examples inspired by 
 ```bash
 python -m unittest -v
 python diagnostics.py
+python mercury10.py
 ```
 
 Python 3.10+; no third-party dependencies or network access required.
