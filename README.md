@@ -13,8 +13,22 @@ Independent engineering projects focused on diagnosing faults, validating change
 | [Mercalla OS and Halo](mercalla.md) | Incident workflows, field-support UI | Three simulated support cases with exportable notes; lens-view concept |
 | [Service reliability](service-reliability.md) | Recovery, synchronization, data integrity | Eleven documented synchronization tests; stale draft overwrite protection |
 | [BrittNet and Windows diagnostics](infrastructure.md) | Connectivity, local service troubleshooting | Documented dashboard recovery and port-conflict resolution |
+| [Mercury-10 Bitcoin miner](#mercury-10-bitcoin-miner) | CPU and GPU performance testing | 50.021 MH/s combined in an offline benchmark |
 | [Mercury-10](mercury-10.md) | Digital logic and hardware verification | 256 reference comparisons and five reset scenarios in simulation |
 | [Robotics and quantum studies](emerging-tech.md) | Sensor diagnostics and computational models | Simulated sensor-timing case and two-qubit software study |
+
+## Mercury-10 Bitcoin miner
+
+I tracked CPU and GPU throughput separately to see which processor contributed most to the combined hash rate. The table compares two recorded offline runs in millions of hashes per second (MH/s).
+
+| Benchmark run | CPU (MH/s) | GPU (MH/s) | Combined (MH/s) |
+|---|---:|---:|---:|
+| 26 | 0.408 | 49.613 | **50.021** |
+| 29 | 5.921 | 30.890 | **36.811** |
+
+**Engineering finding** — The GPU accounted for 99.2% of the throughput in run 26. Run 29 recorded a higher CPU rate, yet the combined rate fell by 13.210 MH/s. Reporting both components made it clear why CPU speed alone was a poor measure of overall performance.
+
+**Validation** — All three timed trials in run 29 passed the benchmark checks. These results measure local processing performance. Live pool acceptance and BTC payouts remain unverified.
 
 ## Reproduce the technical examples
 
