@@ -1,0 +1,49 @@
+# Brittney J. Cofield | Engineering Portfolio
+
+**Technical support · Systems engineering · Automation · Software reliability**
+
+Independent engineering projects focused on diagnosing faults, validating changes, and making technical decisions understandable to users and support teams.
+
+## Selected engineering projects
+
+| Project | Engineering focus | Documented result |
+|---|---|---|
+| [Mercury OS](mercury-os.md) | Virtual boot, release validation | Two virtual boot previews; both test disks retained identical fingerprints |
+| [MercSearch](mercsearch.md) | API troubleshooting and response validation | Seven documented simulated API scenarios; missing result fields identified as ambiguous |
+| [Mercalla OS and Halo](mercalla.md) | Incident workflows, field-support UI | Three simulated support cases with exportable notes; lens-view concept |
+| [Service reliability](service-reliability.md) | Recovery, synchronization, data integrity | Eleven documented synchronization tests; stale draft overwrite protection |
+| [BrittNet and Windows diagnostics](infrastructure.md) | Connectivity, local service troubleshooting | Documented dashboard recovery and port-conflict resolution |
+| [Mercury-10](mercury-10.md) | Digital logic and hardware verification | 256 reference comparisons and five reset scenarios in simulation |
+| [Robotics and quantum studies](emerging-tech.md) | Sensor diagnostics and computational models | Simulated sensor-timing case and two-qubit software study |
+
+## Reproduce the technical examples
+
+This repository includes small, newly prepared educational examples inspired by the documented engineering cases. They are **not the original product source code**, production deployments, or evidence of earlier tests. They demonstrate response validation, stale telemetry detection, revision protection and sensor timing.
+
+```bash
+python -m unittest -v
+python diagnostics.py
+```
+
+Python 3.10+; no third-party dependencies or network access required.
+
+## Technical foundation
+
+- Windows, Linux, Python, TypeScript, Node.js, PostgreSQL
+- HTTP/API diagnostics, service configuration, virtual machines and regression testing
+- Cloudflare D1/R2 project work, access controls and revision checks
+- Client support, incident documentation and clear handoffs
+- TestOut IT Fundamentals Pro (2023)
+
+## Engineering approach
+
+1. Establish the expected behavior and gather evidence.
+2. Reproduce the issue with controlled inputs.
+3. Separate the symptom from its possible causes.
+4. Validate the proposed correction and document remaining risk.
+5. Communicate the next action in plain language.
+
+## Scope and evidence
+
+Project descriptions summarize the existing engineering portfolio and distinguish documented tests, simulations, prototypes and proposed hardware. Historical findings are reported as documented, not independently re-run in this repository. No proprietary source, credentials, live customer data, or personal contact details are included.
+
