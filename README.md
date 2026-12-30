@@ -4,6 +4,21 @@
 
 Independent engineering projects focused on diagnosing faults, validating changes, and making technical decisions understandable to users and support teams.
 
+## Mercalla Enterprise Systems Engineering Laboratory
+
+**12 of 12 simulation challenges passed. All 36 acceptance criteria were met.** The automated suite also passed 91 regression checks across 54 presets. The [challenge casebook](mercalla-challenges.md) documents the starting conditions, intervention and measured result for each exercise.
+
+| Area | Result from the simulation |
+| --- | --- |
+| Hardware | At 98% load, restored airflow and a higher fan setting reduced throttling from 107 seconds to zero. |
+| Operating systems | A persistent journal repair restored access to all 125 MercSearch records after reboot. |
+| Client support | With the same queue delay, acknowledging an incident at intake brought the first reply from 32 to 14 minutes. |
+| Incident coordination | The modeled response included an update at five minutes and independent recovery verification at 15 minutes. |
+
+[Read the two-page report](Mercalla-Engineering-Results.pdf) · [Inspect the traces](mercalla-results.json) · [Download the interactive lab](Mercalla-Lab-GitHub.zip)
+
+Run `node verify-mercalla.cjs` from this directory with Node.js 24. The [standalone verifier](verify-mercalla.cjs) repeats the experiments and checks the saved evidence, including 125 variations of the model inputs. All customers, outages, hardware readings and team decisions in this laboratory are simulated.
+
 ## Selected engineering projects
 
 | Project | Engineering focus | Documented result |
