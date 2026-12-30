@@ -13,9 +13,22 @@ Independent engineering projects focused on diagnosing faults, validating change
 | [Mercalla OS and Halo](mercalla.md) | Incident workflows, field-support UI | Three simulated support cases with exportable notes; lens-view concept |
 | [Service reliability](service-reliability.md) | Recovery, synchronization, data integrity | Eleven documented synchronization tests; stale draft overwrite protection |
 | [BrittNet and Windows diagnostics](infrastructure.md) | Connectivity, local service troubleshooting | Documented dashboard recovery and port-conflict resolution |
+| [Miami After Dark](#miami-after-dark) | WebGL game development and testing | Completed seven race events and checked restart, timeout and elimination behavior |
 | [Mercury-10 Bitcoin miner](#mercury-10-bitcoin-miner) | CPU and GPU performance testing | 50.021 MH/s combined in an offline benchmark |
 | [Mercury-10](mercury-10.md) | Digital logic and hardware verification | 256 reference comparisons and five reset scenarios in simulation |
 | [Robotics and quantum studies](emerging-tech.md) | Sensor diagnostics and computational models | Simulated sensor-timing case and two-qubit software study |
+
+## Miami After Dark
+
+I built an offline WebGL racing game with mission checkpoints. To test how the game handles interrupted races, I checked three situations alongside normal race completion.
+
+| Scenario | Question the test addressed |
+|---|---|
+| Restart | Does the next attempt begin in the expected state? |
+| Timeout | What happens when the timer expires before the finish? |
+| Elimination | Does elimination end the active attempt correctly? |
+
+**Result** — My local game logic test completed all seven race events and covered all three scenarios. The test focused on race progression and state changes. Graphics performance was outside its scope.
 
 ## Mercury-10 Bitcoin miner
 
@@ -60,4 +73,3 @@ Python 3.10+; no third-party dependencies or network access required.
 ## Scope and evidence
 
 Project descriptions summarize the existing engineering portfolio and distinguish documented tests, simulations, prototypes and proposed hardware. Historical findings are reported as documented, not independently re-run in this repository. No proprietary source, credentials, live customer data, or personal contact details are included.
-
