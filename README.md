@@ -29,6 +29,7 @@ Run `node verify-mercalla.cjs` from this directory with Node.js 24. The [standal
 | [Service reliability](service-reliability.md) | Recovery, synchronization, data integrity | Eleven documented synchronization tests; stale draft overwrite protection |
 | [BrittNet and Windows diagnostics](infrastructure.md) | Connectivity, local service troubleshooting | Documented dashboard recovery and port-conflict resolution |
 | [Miami After Dark](#miami-after-dark) | WebGL game development and testing | Completed seven race events and checked restart, timeout and elimination behavior |
+| [Mercury A14](mercury-a14.md) | AI accelerator design | Design target of 35,000 tokens/s at 550 W and 20% utilization, pending hardware validation |
 | [Mercury-10 Bitcoin miner](#mercury-10-bitcoin-miner) | CPU and GPU performance testing | 50.021 MH/s combined in an offline benchmark |
 | [Mercury-10](mercury-10.md) | Digital logic and hardware verification | 256 reference comparisons and five reset scenarios in simulation |
 | [Robotics and quantum studies](emerging-tech.md) | Sensor diagnostics and computational models | Simulated sensor-timing case and two-qubit software study |
@@ -46,6 +47,8 @@ I built an offline WebGL racing game with mission checkpoints. To test how the g
 **Result** — My local game logic test completed all seven race events and covered all three scenarios. The test focused on race progression and state changes. Graphics performance was outside its scope.
 
 ## Mercury-10 Bitcoin miner
+
+[Read the benchmark analysis and FPGA verification notes](mercury-10.md)
 
 I tracked CPU and GPU throughput separately to see which processor contributed most to the combined hash rate. The table compares two recorded offline runs in millions of hashes per second (MH/s).
 
